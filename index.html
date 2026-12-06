@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>KP & ZCB-Logic Universal Analyzer | Zah KP ပညာ</title>
+<style>
+  :root {
+    --bg-primary: #f4f6f9;
+    --bg-card: #ffffff;
+    --navy-dark: #102a43;
+    --navy-mid: #243b53;
+    --accent-gold: #b45309;
+    --accent-blue: #1d4ed8;
+    --accent-teal: #0f766e;
+    --text-main: #1f2933;
+    --text-muted: #52606d;
+    --border-color: #d9e2ec;
+
+    /* ZCB-Logic Highlight Colors */
+    --hl-lagna: #fef3c7;
+    --hl-lagna-border: #d97706;
+    --hl-kendra: #e0f2fe;
+    --hl-trikona: #dcfce7;
+    --hl-dusthana: #fee2e2;
+    --hl-junction: #f3e8ff;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  body {
+    font-family: "Pyidaungsu", "Myanmar Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    line-height: 1.65;
+    padding-bottom: 44px;
+    font-size: 15px;
+  }
+
+  /* Academic Header */
+  header {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy-mid));
+    color: #ffffff;
+    padding: 16px 14px;
+    border-bottom: 4px solid var(--accent-gold);
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+
+  header h1 {
+    font-size: clamp(1.05rem, 4vw, 1.35rem);
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    margin-bottom: 4px;
+    line-height: 1.35;
+  }
+
+  header p {
+    font-size: clamp(0.76rem, 3vw, 0.88rem);
+    color: #cbd5e1;
+    line-height: 1.45;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 14px auto;
+    padding: 0 10px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 600px) {
+    .container {
+      padding: 0 16px;
+      gap: 16px;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .container {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: start;
+    }
+    .full-width {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 2px 6px rgba(16, 42, 67, 0.05);
+    min-width: 0;
+  }
+
+  @media (min-width: 600px) {
+    .card {
+      padding: 18px;
+    }
+  }
+
+  .card-title {
+    font-size: clamp(0.95rem, 3.6vw, 1.08rem);
+    font-weight: 700;
+    color: var(--navy-dark);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .badge {
+    font-size: 0.7rem;
+    background: #e6fffa;
+    color: #234e52;
+    border: 1px solid #81e6d9;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Controls */
+  .control-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  @media (min-width: 540px) {
+    .control-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--navy-mid);
+    line-height: 1.4;
+  }
+
+  select, input[type="number"], input[type="text"] {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 9px;
+    border: 1px solid #bcccdc;
+    border-radius: 7px;
+    font-size: 0.86rem;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text-main);
+  }
+
+  select:focus, input:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+  }
+
+  .planet-add-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 6px;
+    align-items: stretch;
+  }
+
+  button.btn-primary {
+    background: var(--navy-dark);
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+  }
+
+  button.btn-primary:hover {
+    background: var(--accent-blue);
+  }
+
+  button.btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  /* 4x4 ZCB-Logic Chart Grid - Mobile Optimized */
+  .zcb-chart-wrapper {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .zcb-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(74px, auto));
+    border: 2px solid var(--navy-dark);
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  @media (min-width: 480px) {
+    .zcb-grid {
+      grid-template-rows: repeat(4, minmax(88px, auto));
+    }
+  }
+
+  .rasi-cell {
+    border: 1px solid #9fb3c8;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transition: all 0.2s ease;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  @media (min-width: 480px) {
+    .rasi-cell {
+      padding: 6px;
+    }
+  }
+
+  .rasi-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  @media (min-width: 480px) {
+    .rasi-header {
+      font-size: 0.78rem;
+    }
+  }
+
+  .rasi-name {
+    color: var(--navy-dark);
+    line-height: 1.2;
+  }
+
+  .bhava-tag {
+    background: var(--navy-mid);
+    color: #fff;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: 0.64rem;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 480px) {
+    .bhava-tag {
+      padding: 1px 6px;
+      font-size: 0.72rem;
+    }
+  }
+
+  .rasi-lord {
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+
+  @media (min-width: 480px) {
+    .rasi-lord {
+      font-size: 0.7rem;
+    }
+  }
+
+  .rasi-planets {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #b91c1c;
+    margin-top: 3px;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+
+  @media (min-width: 480px) {
+    .rasi-planets {
+      font-size: 0.78rem;
+    }
+  }
+
+  .rasi-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-top: 3px;
+  }
+
+  .mini-tag {
+    font-size: 0.58rem;
+    padding: 1px 3px;
+    border-radius: 3px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  @media (min-width: 480px) {
+    .mini-tag {
+      font-size: 0.64rem;
+      padding: 1px 4px;
+    }
+  }
+
+  /* Center 2x2 Box */
+  .zcb-center {
+    grid-column: 2 / 4;
+    grid-row: 2 / 4;
+    border: 1.5px solid var(--navy-dark);
+    background: linear-gradient(145deg, #f8fafc, #edf2f7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6px;
+  }
+
+  .zcb-center h2 {
+    font-size: clamp(0.76rem, 2.8vw, 0.96rem);
+    color: var(--navy-dark);
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .zcb-center .sub-info {
+    font-size: clamp(0.66rem, 2.4vw, 0.78rem);
+    color: var(--accent-gold);
+    font-weight: 700;
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+
+  /* Highlight Classes */
+  .hl-lagna {
+    background-color: var(--hl-lagna) !important;
+    box-shadow: inset 0 0 0 2px var(--hl-lagna-border);
+  }
+  .hl-lagna .bhava-tag {
+    background: var(--accent-gold);
+  }
+  .hl-kendra { background-color: var(--hl-kendra); }
+  .hl-trikona { background-color: var(--hl-trikona); }
+  .hl-dusthana { background-color: var(--hl-dusthana); }
+  .hl-junction { border: 2px dashed #7e22ce !important; background-color: var(--hl-junction); }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-top: 10px;
+    font-size: 0.74rem;
+    justify-content: center;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .legend-box {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    border: 1px solid #94a3b8;
+    flex-shrink: 0;
+  }
+
+  /* Checkboxes & Rule Evaluation */
+  .checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px 10px;
+    margin-bottom: 12px;
+    background: #f8fafc;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+  }
+
+  @media (min-width: 540px) {
+    .checkbox-group {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .cb-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .deg-inputs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  @media (min-width: 480px) {
+    .deg-inputs-grid {
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    }
+  }
+
+  .house-selector {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 10px 0;
+  }
+
+  @media (min-width: 540px) {
+    .house-selector {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+
+  .house-btn {
+    padding: 8px 4px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.15s;
+    color: var(--navy-dark);
+  }
+
+  .house-btn.active {
+    background: var(--navy-dark);
+    color: #fff;
+    border-color: var(--navy-dark);
+  }
+
+  /* KP Degree & Sub-Lord Analyzer Box */
+  .kp-result-box {
+    background: #f0f4f8;
+    border-left: 4px solid var(--accent-blue);
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-top: 10px;
+    font-size: 0.84rem;
+    word-break: break-word;
+  }
+
+  .kp-result-box div {
+    margin-bottom: 4px;
+  }
+
+  /* Tables & Mobile Cards */
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    min-width: 540px;
+  }
+
+  th, td {
+    border: 1px solid var(--border-color);
+    padding: 8px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background-color: var(--navy-dark);
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+
+  .status-pass {
+    display: inline-block;
+    color: #15803d;
+    font-weight: 700;
+    background: #dcfce7;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+  }
+
+  .status-fail {
+    display: inline-block;
+    color: #b91c1c;
+    font-weight: 700;
+    background: #fee2e2;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+  }
+
+  .status-mixed {
+    display: inline-block;
+    color: #b45309;
+    font-weight: 700;
+    background: #fef3c7;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+  }
+
+  /* Guidance Sections: ဆောင်ရန် / ရှောင်ရန် / ရင်ငြိမ်းအေးယတြာ */
+  .guidance-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 768px) {
+    .guidance-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .guidance-box {
+    border-radius: 10px;
+    padding: 13px;
+    border: 1px solid var(--border-color);
+    background: #fafbfc;
+  }
+
+  .guidance-do {
+    border-top: 4px solid #15803d;
+    background: #f6fdf9;
+  }
+
+  .guidance-dont {
+    border-top: 4px solid #b91c1c;
+    background: #fff8f8;
+  }
+
+  .guidance-remedy {
+    border-top: 4px solid #0f766e;
+    background: #f3fbfa;
+  }
+
+  .guidance-heading {
+    font-size: 0.94rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .guidance-do .guidance-heading { color: #14532d; }
+  .guidance-dont .guidance-heading { color: #7f1d1d; }
+  .guidance-remedy .guidance-heading { color: #115e59; }
+
+  .guidance-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 0.82rem;
+    color: var(--text-main);
+  }
+
+  .guidance-list li {
+    position: relative;
+    padding-left: 14px;
+  }
+
+  .guidance-list li::before {
+    content: "•";
+    position: absolute;
+    left: 2px;
+    font-weight: 700;
+  }
+
+  .remedy-note {
+    margin-top: 10px;
+    padding: 9px 11px;
+    border-radius: 7px;
+    background: rgba(15, 118, 110, 0.08);
+    font-size: 0.8rem;
+    color: #134e4a;
+    font-weight: 600;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 20px;
+    padding: 0 12px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>KP & ZCB-Logic Universal Analyzer</h1>
+  <p>နက္ခတ်ဗေဒင် သင်္ချာခွဲခြမ်းစိတ်ဖြာမှု (249 / 2193 Sub-Division) နှင့် ဘာဝစိစစ်ရေးစနစ်</p>
+</header>
+
+<div class="container">
+
+  <!-- LEFT COLUMN: ZCB-Logic 4x4 Chart & Highlights -->
+  <div class="card">
+    <div class="card-title">
+      <span>၁။ ZCB-Logic ဇာတာခွင် (၄x၄ စနစ်)</span>
+      <span class="badge">Clockwise: မိန် ➔ ကုမ်</span>
+    </div>
+
+    <div class="control-grid">
+      <div class="form-group">
+        <label for="moonSignSelect">၂ လာ စန်း / မဟာလဂ် ရာသီရွေးရန် (၁ တန့်အစ)</label>
+        <select id="moonSignSelect" onchange="renderZCBChart()">
+          <option value="0">မိန် (Pisces)</option>
+          <option value="1">မိဿ (Aries)</option>
+          <option value="2">ပြိဿ (Taurus)</option>
+          <option value="3" selected>မေထုန် (Gemini)</option>
+          <option value="4">ကရကဋ် (Cancer)</option>
+          <option value="5">သိဟ် (Leo)</option>
+          <option value="6">ကန် (Virgo)</option>
+          <option value="7">တူ (Libra)</option>
+          <option value="8">ဗြိစ္ဆာ (Scorpio)</option>
+          <option value="9">ဓနု (Sagittarius)</option>
+          <option value="10">မကာရ (Capricorn)</option>
+          <option value="11">ကုမ် (Aquarius)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="planetInput">ဂြိုဟ်ထည့်သွင်းရန် (ဥပမာ- ၄:မကာရ)</label>
+        <div class="planet-add-row">
+          <select id="planetInput">
+            <option value="၁">၁ (တနင်္ဂနွေ)</option>
+            <option value="၂">၂ (တနင်္လာ)</option>
+            <option value="၃">၃ (အင်္ဂါ)</option>
+            <option value="၄">၄ (ဗုဒ္ဓဟူး)</option>
+            <option value="၅">၅ (ကြာသပတေး)</option>
+            <option value="၆">၆ (သောကြာ)</option>
+            <option value="၀">၀ (စနေ)</option>
+            <option value="၈">၈ (ရာဟု)</option>
+            <option value="၉">၉ (ကိတ်)</option>
+          </select>
+          <select id="planetSignInput"></select>
+          <button type="button" class="btn-primary" onclick="addPlanetToChart()">ထည့်</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Highlight Toggles -->
+    <div class="checkbox-group">
+      <label class="cb-label"><input type="checkbox" id="cbLagna" checked onchange="renderZCBChart()"> လဂ် (၁ တန့်)</label>
+      <label class="cb-label"><input type="checkbox" id="cbKendra" checked onchange="renderZCBChart()"> ကိန်းအိမ် (၁,၄,၇,၁၀)</label>
+      <label class="cb-label"><input type="checkbox" id="cbTrikona" checked onchange="renderZCBChart()"> တြိကောဏ (၁,၅,၉)</label>
+      <label class="cb-label"><input type="checkbox" id="cbDusthana" checked onchange="renderZCBChart()"> အန္တရာယ်ဘာဝ (၆,၈,၁၂)</label>
+      <label class="cb-label"><input type="checkbox" id="cbJunction" onchange="renderZCBChart()"> ရာသီအစပ် (ဂဏ္ဍန္တ)</label>
+    </div>
+
+    <!-- 4x4 Chart Grid -->
+    <div class="zcb-chart-wrapper">
+      <div class="zcb-grid" id="zcbGrid"></div>
+    </div>
+
+    <!-- Color Legend -->
+    <div class="legend">
+      <div class="legend-item"><span class="legend-box" style="background:var(--hl-lagna); border-color:var(--hl-lagna-border);"></span> ၁ တန့်လဂ်</div>
+      <div class="legend-item"><span class="legend-box" style="background:var(--hl-kendra);"></span> ကိန်း (၁,၄,၇,၁၀)</div>
+      <div class="legend-item"><span class="legend-box" style="background:var(--hl-trikona);"></span> တြိကောဏ (၁,၅,၉)</div>
+      <div class="legend-item"><span class="legend-box" style="background:var(--hl-dusthana);"></span> အန္တရာယ် (၆,၈,၁၂)</div>
+      <div class="legend-item"><span class="legend-box" style="background:var(--hl-junction); border:1px dashed #7e22ce;"></span> ရာသီအစပ်</div>
+    </div>
+
+    <div style="text-align:right; margin-top:8px;">
+      <button type="button" onclick="clearPlanets()" style="font-size:0.76rem; color:#b91c1c; background:none; border:none; cursor:pointer; text-decoration:underline; font-family:inherit;">ဂြိုဟ်များအားလုံး ရှင်းလင်းရန်</button>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN: KP Mathematical Sub-Division & Horary Calculator -->
+  <div class="card">
+    <div class="card-title">
+      <span>၂။ KP သင်္ချာတွက်စက် (249 & 2193 Sub-Logic)</span>
+      <span class="badge">Vimshottari 120 Yrs</span>
+    </div>
+
+    <!-- Mode 1: Horary 1-249 -->
+    <div class="form-group" style="margin-bottom:12px;">
+      <label for="horaryNum">KP Horary ဂဏန်း (၁ မှ ၂၄၉ အတွင်း ရိုက်ထည့်ပါ)</label>
+      <div style="display:flex; gap:8px;">
+        <input type="number" id="horaryNum" min="1" max="249" value="105" style="flex:1;">
+        <button type="button" class="btn-primary" onclick="calcFromHorary()">Horary တွက်မည်</button>
+      </div>
+    </div>
+
+    <!-- Mode 2: Exact Degree Input -->
+    <div class="form-group">
+      <label>ရာသီနှင့် ဒီဂရီ-မိနစ်-စက္ကန့် ဖြင့် တိုက်ရိုက်စစ်ဆေးရန် (Sub-Sub 2193 အထိ)</label>
+      <div class="deg-inputs-grid">
+        <select id="degSign"></select>
+        <input type="number" id="degVal" min="0" max="29" value="20" placeholder="Deg (ဒီဂရီ)">
+        <input type="number" id="minVal" min="0" max="59" value="0" placeholder="Min (မိနစ်)">
+        <input type="number" id="secVal" min="0" max="59" value="0" placeholder="Sec (စက္ကန့်)">
+      </div>
+      <button type="button" class="btn-primary" style="margin-top:8px; width:100%;" onclick="calcFromDegree()">Sign ➔ Star ➔ Sub ➔ Sub-Sub တွက်ချက်မည်</button>
+    </div>
+
+    <div class="kp-result-box" id="kpCalcOutput"></div>
+  </div>
+
+  <!-- BOTTOM FULL WIDTH: Universal Rule & House Grouping Evaluator -->
+  <div class="card full-width">
+    <div class="card-title">
+      <span>၃။ Universal Rule Evaluation (KP ဘာဝချိတ်ဆက်မှု စိစစ်ရေးဇယား)</span>
+      <span class="badge">Custom Logic Engine</span>
+    </div>
+
+    <div class="control-grid">
+      <div class="form-group">
+        <label for="rulePreset">စိစစ်လိုသော KP Logic ပုံစံ (Preset Rule) ရွေးချယ်ရန်</label>
+        <select id="rulePreset" onchange="applyRulePreset()">
+          <option value="marriage">အိမ်ထောင်ရေး (Marriage: 2, 7, 11 vs Negation 1, 6, 10)</option>
+          <option value="love">အချစ်ရေး (Love/Romance: 5, 7, 11 vs Negation 4, 6, 10)</option>
+          <option value="career">အလုပ်အကိုင်/ရာထူး (Career: 2, 6, 10, 11 vs Negation 1, 5, 9)</option>
+          <option value="foreign">နိုင်ငံခြားခရီး (Foreign Travel: 3, 9, 12 vs Negation 2, 4, 11)</option>
+          <option value="health">ကျန်းမာရေး/အသက်ရှည်မှု (Longevity/Recovery: 1, 5, 11 vs 6, 8, 12)</option>
+          <option value="custom">ကိုယ်ပိုင် Logic သတ်မှတ်ရန် (Custom Rule)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="cuspTarget">စစ်ဆေးနေသော အဓိက Sub-Lord (ဥပမာ - ၅ တန့် Sub-Lord ဗုဒ္ဓဟူး)</label>
+        <input type="text" id="cuspTarget" value="၅ တန့် / ၇ တန့် Sub-Lord" placeholder="ဥပမာ - ၇ တန့် Sub-Lord သောကြာ">
+      </div>
+    </div>
+
+    <div style="font-size:0.82rem; font-weight:600; color:var(--navy-dark); margin-top:6px;">
+      အဆိုပါ Sub-Lord (၎င်း၏ Star Lord & Sub-Lord အပါအဝင်) အကျိုးဆောင် (Signify) ထားသော ဘာဝများကို နှိပ်၍ ရွေးချယ်ပါ-
+    </div>
+    <div class="house-selector" id="houseButtons"></div>
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+      <button type="button" class="btn-primary" onclick="evaluateKPRule()">ရလဒ် စိစစ်တွက်ချက်မည် (Evaluate Logic)</button>
+      <button type="button" onclick="resetHouseSelection()" style="padding:8px 12px; border:1px solid #cbd5e1; border-radius:7px; background:#fff; cursor:pointer; font-family:inherit; font-size:0.84rem;">ရွေးချယ်မှု ပြန်စရန်</button>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>စိစစ်သည့် ခေါင်းစဉ်</th>
+            <th>အကျိုးပြုဘာဝ (Positive)</th>
+            <th>ဖျက်ဆီးဘာဝ (Negation)</th>
+            <th>လက်ရှိ Signify ဘာဝများ</th>
+            <th>KP Logic အဆုံးအဖြတ် ရလဒ်</th>
+          </tr>
+        </thead>
+        <tbody id="evalTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PRACTICAL GUIDANCE: ဆောင်ရန် / ရှောင်ရန် / ရင်ငြိမ်းအေးယတြာ -->
+  <div class="card full-width">
+    <div class="card-title">
+      <span>၄။ လက်တွေ့လိုက်နာရန် — ဆောင်ရန်၊ ရှောင်ရန် နှင့် ရင်ငြိမ်းအေးယတြာ</span>
+      <span class="badge">Mindful & Practical Guide</span>
+    </div>
+
+    <div class="guidance-grid">
+      <!-- ၁) ဆောင်ရန် -->
+      <div class="guidance-box guidance-do">
+        <div class="guidance-heading">၁) ဆောင်ရန် (Do's)</div>
+        <ul class="guidance-list">
+          <li><strong>ဒီဂရီ တိကျမှုကို ဦးစားပေးပါ:</strong> Sub-Lord နှင့် Sub-Sub Lord များသည် ဒီဂရီ-မိနစ်-စက္ကန့် အနည်းငယ် ပြောင်းလဲရုံဖြင့် အကျိုးပေး ပြောင်းလဲနိုင်သောကြောင့် ဇာတာချိန်/အချိန်ကို သေချာစိစစ်ပါ။</li>
+          <li><strong>ဘာဝအတွဲလိုက် (Significator Chain) ကြည့်ပါ:</strong> တစ်ခုတည်းသော ဘာဝကိုသာမက Star Lord နှင့် Sub-Lord တို့ ချိတ်ဆက်နေသော အကျိုးပြုဘာဝနှင့် ပယ်ဖျက်ဘာဝ နှစ်ခုလုံးကို မျှတစွာ နှိုင်းယှဉ်ပါ။</li>
+          <li><strong>စိတ်တည်ငြိမ်ချိန်တွင် ဆုံးဖြတ်ပါ:</strong> ရလဒ်ကောင်းသည်ဖြစ်စေ၊ ဒွိဟ/အတားအဆီး ပြနေသည်ဖြစ်စေ လက်တွေ့အခြေအနေ၊ ကျန်းမာရေး၊ ငွေကြေးစီမံခန့်ခွဲမှုတို့နှင့် ပေါင်းစပ်၍ အကျိုးရှိမည့် လမ်းကြောင်းကို ရွေးချယ်ပါ။</li>
+        </ul>
+      </div>
+
+      <!-- ၂) ရှောင်ရန် -->
+      <div class="guidance-box guidance-dont">
+        <div class="guidance-heading">၂) ရှောင်ရန် (Don'ts)</div>
+        <ul class="guidance-list">
+          <li><strong>စိတ်လိုက်မာန်ပါ ဆုံးဖြတ်ခြင်း ရှောင်ပါ:</strong> ရလဒ်တစ်ခုတည်းကို ကြည့်ပြီး အရေးကြီးသော ဆက်ဆံရေး၊ အလုပ်အကိုင် သို့မဟုတ် ငွေကြေးကိစ္စများကို ချက်ချင်း အပြတ်အသတ် ဆုံးဖြတ်ခြင်း မပြုပါနှင့်။</li>
+          <li><strong>အစွန်းရောက် စိုးရိမ်စိတ် ရှောင်ပါ:</strong> "ပျက်ပြယ်မည်" သို့မဟုတ် "အန္တရာယ်ဘာဝ" ဟူသော စကားလုံးများကြောင့် စိတ်ဖိစီးမှု များပြားခြင်း၊ ကြောက်ရွံ့မှု လွန်ကဲခြင်းတို့ကို သတိပြုထိန်းချုပ်ပါ။</li>
+          <li><strong>အတည်မပြုရသေးသော ယတြာ/အယူအဆများ ရှောင်ပါ:</strong> ငွေကုန်ကြေးကျ များပြားစေမည့် သို့မဟုတ် စိတ်ပူပန်မှု ထပ်တိုးစေမည့် အစီအမံများကို မလိုက်နာပါနှင့်။</li>
+        </ul>
+      </div>
+
+      <!-- ၃) ရင်ငြိမ်းအေးယတြာ -->
+      <div class="guidance-box guidance-remedy">
+        <div class="guidance-heading">၃) ရင်ငြိမ်းအေးယတြာ (Peace & Calm Remedy)</div>
+        <ul class="guidance-list">
+          <li><strong>အသက်ရှူလေ့ကျင့်ခန်း (၄-၄-၄-၄ စည်းချက်):</strong> နှာခေါင်းမှ ၄ စက္ကန့် ဖြည်းညှင်းစွာ ရှူသွင်းပါ၊ ၄ စက္ကန့် ထိန်းထားပါ၊ ၄ စက္ကန့် ဖြည်းညှင်းစွာ ရှူထုတ်ပါ၊ ၄ စက္ကန့် ရပ်ထားပါ။ (၅ မိနစ်ခန့် ပြုလုပ်ပါ)။</li>
+          <li><strong>မေတ္တာပို့ နှင့် ကျေးဇူးတင်စိတ် မွေးမြူပါ:</strong> မိမိကိုယ်ကိုယ် ဘေးရန်ကင်းရှင်း စိတ်ချမ်းသာစေရန်နှင့် သက်ဆိုင်သူများအား မေတ္တာပို့ခြင်းဖြင့် ရင်တွင်းတင်းကြပ်မှုကို လျှော့ချပါ။</li>
+          <li><strong>ရေအေး/သန့်ရှင်းသော ရေတစ်ခွက် နှင့် ငြိမ်သက်မှု:</strong> စိတ်မငြိမ်ဖြစ်ချိန်တွင် ရေအေးအနည်းငယ် သောက်သုံးပြီး မျက်လုံးမှိတ်၍ ယခုလက်ရှိ အခိုက်အတန့်တွင် မိမိဘေးကင်းနေကြောင်း သတိပြုပါ။</li>
+        </ul>
+        <div class="remedy-note">
+          ✦ ရင်ငြိမ်းအေးချမ်းမှုသည် မှန်ကန်သော ဆုံးဖြတ်ချက်နှင့် အကောင်းဆုံး အကျိုးပေး၏ အခြေခံဖြစ်ပါသည်။
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Zaw Aung Htut (Zah KP ပညာ) • KP & ZCB-Logic Academic Engine (Mobile Responsive)
+</footer>
+
+<script>
+  // 1. Core Constants & Data
+  const ZODIAC_SIGNS = [
+    { name: "မိန်", eng: "Pisces", lord: "ကြာသပတေး (၅)", degStart: 330, isJunction: true },
+    { name: "မိဿ", eng: "Aries", lord: "အင်္ဂါ (၃)", degStart: 0, isJunction: true },
+    { name: "ပြိဿ", eng: "Taurus", lord: "သောကြာ (၆)", degStart: 30, isJunction: false },
+    { name: "မေထုန်", eng: "Gemini", lord: "ဗုဒ္ဓဟူး (၄)", degStart: 60, isJunction: false },
+    { name: "ကရကဋ်", eng: "Cancer", lord: "တနင်္လာ (၂)", degStart: 90, isJunction: true },
+    { name: "သိဟ်", eng: "Leo", lord: "တနင်္ဂနွေ (၁)", degStart: 120, isJunction: true },
+    { name: "ကန်", eng: "Virgo", lord: "ဗုဒ္ဓဟူး (၄)", degStart: 150, isJunction: false },
+    { name: "တူ", eng: "Libra", lord: "သောကြာ (၆)", degStart: 180, isJunction: false },
+    { name: "ဗြိစ္ဆာ", eng: "Scorpio", lord: "အင်္ဂါ (၃)", degStart: 210, isJunction: true },
+    { name: "ဓနု", eng: "Sagittarius", lord: "ကြာသပတေး (၅)", degStart: 240, isJunction: true },
+    { name: "မကာရ", eng: "Capricorn", lord: "စနေ (၀)", degStart: 270, isJunction: false },
+    { name: "ကုမ်", eng: "Aquarius", lord: "စနေ (၀)", degStart: 300, isJunction: false }
+  ];
+
+  const GRID_POSITIONS = [
+    { r: 1, c: 1 }, { r: 1, c: 2 }, { r: 1, c: 3 }, { r: 1, c: 4 },
+    { r: 2, c: 4 }, { r: 3, c: 4 }, { r: 4, c: 4 }, { r: 4, c: 3 },
+    { r: 4, c: 2 }, { r: 4, c: 1 }, { r: 3, c: 1 }, { r: 2, c: 1 }
+  ];
+
+  const SIDEREAL_SIGNS = [
+    { name: "မိဿ", lord: "အင်္ဂါ" },
+    { name: "ပြိဿ", lord: "သောကြာ" },
+    { name: "မေထုန်", lord: "ဗုဒ္ဓဟူး" },
+    { name: "ကရကဋ်", lord: "တနင်္လာ" },
+    { name: "သိဟ်", lord: "တနင်္ဂနွေ" },
+    { name: "ကန်", lord: "ဗုဒ္ဓဟူး" },
+    { name: "တူ", lord: "သောကြာ" },
+    { name: "ဗြိစ္ဆာ", lord: "အင်္ဂါ" },
+    { name: "ဓနု", lord: "ကြာသပတေး" },
+    { name: "မကာရ", lord: "စနေ" },
+    { name: "ကုမ်", lord: "စနေ" },
+    { name: "မိန်", lord: "ကြာသပတေး" }
+  ];
+
+  const DASHA_LORDS = [
+    { name: "ကိတ် (Ketu)", short: "ကိတ်", years: 7 },
+    { name: "သောကြာ (Venus)", short: "သောကြာ", years: 20 },
+    { name: "တနင်္ဂနွေ (Sun)", short: "တနင်္ဂနွေ", years: 6 },
+    { name: "တနင်္လာ (Moon)", short: "တနင်္လာ", years: 10 },
+    { name: "အင်္ဂါ (Mars)", short: "အင်္ဂါ", years: 7 },
+    { name: "ရာဟု (Rahu)", short: "ရာဟု", years: 18 },
+    { name: "ကြာသပတေး (Jupiter)", short: "ကြာသပတေး", years: 16 },
+    { name: "စနေ (Saturn)", short: "စနေ", years: 19 },
+    { name: "ဗုဒ္ဓဟူး (Mercury)", short: "ဗုဒ္ဓဟူး", years: 17 }
+  ];
+
+  const NAKSHATRAS = [
+    "အဿဝနီ", "ဘရဏီ", "ကြတ္တိကာ", "ရောဟဏီ", "မိဂသီ", "အဒြ", "ပုဏ္ဏဖုသျှု", "ဖုသျှ", "အသလိဿ",
+    "မာဃ", "ပြုဗ္ဗဖလဂုနီ", "ဥတ္တရဖလဂုနီ", "ဟဿတ", "စိတြ", "သွာတိ", "ဝိသာခါ", "အနုရာဓ", "ဇေဋ္ဌ",
+    "မူလ", "ပြုဗ္ဗာသဠ်", "ဥတ္တရာသဠ်", "သရဝဏ်", "ဓနိဋ္ဌ", "သတ္တဘိသျှ", "ပြုဗ္ဗဘဒြပိုဒ်", "ဥတ္တရဘဒြပိုဒ်", "ရေဝတီ"
+  ];
+
+  let chartPlanets = {
+    0: [], 1: [], 2: [], 3: [], 4: [], 5: [],
+    6: [], 7: [], 8: [], 9: [], 10: [], 11: []
+  };
+
+  let selectedHouses = new Set([4]);
+
+  const RULE_PRESETS = {
+    marriage: { title: "အိမ်ထောင်ရေး (Marriage)", pos: [2, 7, 11], neg: [1, 6, 10] },
+    love: { title: "အချစ်ရေး (Love/Romance)", pos: [5, 7, 11], neg: [4, 6, 10] },
+    career: { title: "အလုပ်အကိုင်/ရာထူး (Career)", pos: [2, 6, 10, 11], neg: [1, 5, 9] },
+    foreign: { title: "နိုင်ငံခြားခရီး (Foreign)", pos: [3, 9, 12], neg: [2, 4, 11] },
+    health: { title: "ကျန်းမာရေး/အသက်ရှည်မှု", pos: [1, 5, 11], neg: [6, 8, 12] },
+    custom: { title: "ကိုယ်ပိုင် Logic စိစစ်ချက်", pos: [2, 7, 11], neg: [1, 6, 10] }
+  };
+
+  function initApp() {
+    const planetSignSelect = document.getElementById("planetSignInput");
+    ZODIAC_SIGNS.forEach((s, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = s.name;
+      planetSignSelect.appendChild(opt);
+    });
+
+    const degSignSelect = document.getElementById("degSign");
+    SIDEREAL_SIGNS.forEach((s, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = `${s.name} (${s.lord})`;
+      if (idx === 4) opt.selected = true;
+      degSignSelect.appendChild(opt);
+    });
+
+    const houseContainer = document.getElementById("houseButtons");
+    for (let h = 1; h <= 12; h++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "house-btn" + (selectedHouses.has(h) ? " active" : "");
+      btn.textContent = `${h} တန့်`;
+      btn.onclick = () => {
+        if (selectedHouses.has(h)) selectedHouses.delete(h);
+        else selectedHouses.add(h);
+        btn.classList.toggle("active");
+      };
+      houseContainer.appendChild(btn);
+    }
+
+    renderZCBChart();
+    calcFromHorary();
+    evaluateKPRule();
+  }
+
+  function renderZCBChart() {
+    const grid = document.getElementById("zcbGrid");
+    grid.innerHTML = "";
+
+    const lagnaSignIdx = parseInt(document.getElementById("moonSignSelect").value, 10);
+    const showLagna = document.getElementById("cbLagna").checked;
+    const showKendra = document.getElementById("cbKendra").checked;
+    const showTrikona = document.getElementById("cbTrikona").checked;
+    const showDusthana = document.getElementById("cbDusthana").checked;
+    const showJunction = document.getElementById("cbJunction").checked;
+
+    ZODIAC_SIGNS.forEach((sign, idx) => {
+      const cell = document.createElement("div");
+      cell.className = "rasi-cell";
+      cell.style.gridRow = GRID_POSITIONS[idx].r;
+      cell.style.gridColumn = GRID_POSITIONS[idx].c;
+
+      const houseNum = ((idx - lagnaSignIdx + 12) % 12) + 1;
+
+      let badges = [];
+      if (houseNum === 1 && showLagna) {
+        cell.classList.add("hl-lagna");
+        badges.push(`<span class="mini-tag" style="background:#f59e0b;color:#fff;">လဂ်</span>`);
+      }
+      if ([1, 4, 7, 10].includes(houseNum) && showKendra && houseNum !== 1) {
+        cell.classList.add("hl-kendra");
+        badges.push(`<span class="mini-tag" style="background:#0284c7;color:#fff;">ကိန်း</span>`);
+      }
+      if ([5, 9].includes(houseNum) && showTrikona) {
+        cell.classList.add("hl-trikona");
+        badges.push(`<span class="mini-tag" style="background:#16a34a;color:#fff;">တြိကောဏ</span>`);
+      }
+      if ([6, 8, 12].includes(houseNum) && showDusthana) {
+        cell.classList.add("hl-dusthana");
+        badges.push(`<span class="mini-tag" style="background:#dc2626;color:#fff;">အန္တရာယ်</span>`);
+      }
+      if (sign.isJunction && showJunction) {
+        cell.classList.add("hl-junction");
+        badges.push(`<span class="mini-tag" style="background:#7e22ce;color:#fff;">အစပ်</span>`);
+      }
+
+      const planetsStr = chartPlanets[idx].length > 0 ? chartPlanets[idx].join("၊ ") : "";
+
+      cell.innerHTML = `
+        <div>
+          <div class="rasi-header">
+            <span class="rasi-name">${sign.name}</span>
+            <span class="bhava-tag">${houseNum} တန့်</span>
+          </div>
+          <div class="rasi-lord">${sign.lord}</div>
+          <div class="rasi-planets">${planetsStr}</div>
+        </div>
+        <div class="rasi-badges">${badges.join("")}</div>
+      `;
+      grid.appendChild(cell);
+    });
+
+    const centerBox = document.createElement("div");
+    centerBox.className = "zcb-center";
+    centerBox.innerHTML = `
+      <h2>မဟာလဂ် / ကောဇာစန်း<br>ZCB-Logic Engine</h2>
+      <div class="sub-info">၁ တန့်အစ: ${ZODIAC_SIGNS[lagnaSignIdx].name}ရာသီ</div>
+    `;
+    grid.appendChild(centerBox);
+  }
+
+  function addPlanetToChart() {
+    const p = document.getElementById("planetInput").value;
+    const sIdx = parseInt(document.getElementById("planetSignInput").value, 10);
+    if (!chartPlanets[sIdx].includes(p)) {
+      chartPlanets[sIdx].push(p);
+      renderZCBChart();
+    }
+  }
+
+  function clearPlanets() {
+    for (let i = 0; i < 12; i++) chartPlanets[i] = [];
+    renderZCBChart();
+  }
+
+  function generateKP249Table() {
+    const table = [];
+    const nakSpan = 13 + 20 / 60;
+    let number = 1;
+
+    for (let nakIdx = 0; nakIdx < 27; nakIdx++) {
+      const nakStart = nakIdx * nakSpan;
+      const starLordIdx = nakIdx % 9;
+      let currentDeg = nakStart;
+
+      for (let i = 0; i < 9; i++) {
+        const subLordIdx = (starLordIdx + i) % 9;
+        const subSpan = nakSpan * (DASHA_LORDS[subLordIdx].years / 120);
+        let subEnd = currentDeg + subSpan;
+
+        const startSign = Math.floor((currentDeg + 1e-9) / 30);
+        const endSign = Math.floor((subEnd - 1e-9) / 30);
+
+        if (startSign !== endSign && endSign < 12) {
+          const boundary = endSign * 30;
+          table.push({
+            num: number++,
+            start: currentDeg,
+            end: boundary,
+            signIdx: startSign,
+            nakIdx: nakIdx,
+            starLordIdx: starLordIdx,
+            subLordIdx: subLordIdx
+          });
+          table.push({
+            num: number++,
+            start: boundary,
+            end: subEnd,
+            signIdx: endSign,
+            nakIdx: nakIdx,
+            starLordIdx: starLordIdx,
+            subLordIdx: subLordIdx
+          });
+        } else {
+          table.push({
+            num: number++,
+            start: currentDeg,
+            end: subEnd,
+            signIdx: startSign % 12,
+            nakIdx: nakIdx,
+            starLordIdx: starLordIdx,
+            subLordIdx: subLordIdx
+          });
+        }
+        currentDeg = subEnd;
+      }
+    }
+    return table;
+  }
+
+  const KP_249_TABLE = generateKP249Table();
+
+  function formatDMS(degFloat) {
+    const inSign = ((degFloat % 30) + 30) % 30;
+    const d = Math.floor(inSign);
+    const mFloat = (inSign - d) * 60;
+    const m = Math.floor(mFloat);
+    const s = Math.round((mFloat - m) * 60);
+    return `${String(d).padStart(2, '0')}° ${String(m).padStart(2, '0')}' ${String(s).padStart(2, '0')}"`;
+  }
+
+  function analyzeLongitude(totalDeg, horaryNum = null) {
+    const normDeg = ((totalDeg % 360) + 360) % 360;
+    const signIdx = Math.floor(normDeg / 30);
+    const nakSpan = 40 / 3;
+    const nakIdx = Math.floor(normDeg / nakSpan);
+    const starLordIdx = nakIdx % 9;
+
+    const nakStart = nakIdx * nakSpan;
+    let cursor = nakStart;
+    let subLordIdx = starLordIdx;
+    let subStart = cursor;
+    let subSpan = 0;
+
+    for (let i = 0; i < 9; i++) {
+      const idx = (starLordIdx + i) % 9;
+      const span = nakSpan * (DASHA_LORDS[idx].years / 120);
+      if (normDeg < cursor + span + 1e-9 || i === 8) {
+        subLordIdx = idx;
+        subStart = cursor;
+        subSpan = span;
+        break;
+      }
+      cursor += span;
+    }
+
+    let subCursor = subStart;
+    let subSubLordIdx = subLordIdx;
+    for (let j = 0; j < 9; j++) {
+      const idx = (subLordIdx + j) % 9;
+      const ssSpan = subSpan * (DASHA_LORDS[idx].years / 120);
+      if (normDeg < subCursor + ssSpan + 1e-9 || j === 8) {
+        subSubLordIdx = idx;
+        break;
+      }
+      subCursor += ssSpan;
+    }
+
+    let matchedHorary = horaryNum;
+    if (!matchedHorary) {
+      const found = KP_249_TABLE.find(row => normDeg >= row.start - 1e-7 && normDeg < row.end + 1e-7);
+      matchedHorary = found ? found.num : 1;
+    }
+
+    const out = document.getElementById("kpCalcOutput");
+    out.innerHTML = `
+      <div><strong>KP Horary ဂဏန်း:</strong> #${matchedHorary} (249 စိတ်ဇယား)</div>
+      <div><strong>တည်နေရာ ဒီဂရီ:</strong> ${SIDEREAL_SIGNS[signIdx].name} ${formatDMS(normDeg)} (${normDeg.toFixed(4)}°)</div>
+      <div><strong>နက္ခတ် (Nakshatra):</strong> ${NAKSHATRAS[nakIdx]} (${nakIdx + 1}/27)</div>
+      <hr style="border:0; border-top:1px solid #cbd5e1; margin:6px 0;">
+      <div><strong>၁။ ရာသီသခင် (Sign Lord):</strong> ${SIDEREAL_SIGNS[signIdx].lord}</div>
+      <div><strong>၂။ နက္ခတ်သခင် (Star Lord):</strong> ${DASHA_LORDS[starLordIdx].name}</div>
+      <div><strong>၃။ သန္တိဘုတ္တိ (Sub-Lord):</strong> <span style="color:#b91c1c; font-weight:700;">${DASHA_LORDS[subLordIdx].name}</span></div>
+      <div><strong>၄။ အနုသန္တိ (Sub-Sub Lord - 2193):</strong> <span style="color:#1d4ed8; font-weight:700;">${DASHA_LORDS[subSubLordIdx].name}</span></div>
+    `;
+  }
+
+  function calcFromHorary() {
+    let num = parseInt(document.getElementById("horaryNum").value, 10);
+    if (isNaN(num) || num < 1) num = 1;
+    if (num > 249) num = 249;
+    document.getElementById("horaryNum").value = num;
+
+    const entry = KP_249_TABLE[num - 1];
+    const degInSign = entry.start % 30;
+    const d = Math.floor(degInSign);
+    const mFloat = (degInSign - d) * 60;
+    const m = Math.floor(mFloat);
+    const s = Math.round((mFloat - m) * 60);
+
+    document.getElementById("degSign").value = entry.signIdx;
+    document.getElementById("degVal").value = d;
+    document.getElementById("minVal").value = m;
+    document.getElementById("secVal").value = s;
+
+    analyzeLongitude(entry.start + 1e-6, num);
+  }
+
+  function calcFromDegree() {
+    const sIdx = parseInt(document.getElementById("degSign").value, 10);
+    const d = parseFloat(document.getElementById("degVal").value) || 0;
+    const m = parseFloat(document.getElementById("minVal").value) || 0;
+    const s = parseFloat(document.getElementById("secVal").value) || 0;
+
+    const totalDeg = (sIdx * 30) + d + (m / 60) + (s / 3600);
+    analyzeLongitude(totalDeg);
+  }
+
+  function applyRulePreset() {
+    evaluateKPRule();
+  }
+
+  function resetHouseSelection() {
+    selectedHouses.clear();
+    document.querySelectorAll(".house-btn").forEach(b => b.classList.remove("active"));
+    evaluateKPRule();
+  }
+
+  function evaluateKPRule() {
+    const presetKey = document.getElementById("rulePreset").value;
+    const targetName = document.getElementById("cuspTarget").value || "သတ်မှတ် Sub-Lord";
+    const rule = RULE_PRESETS[presetKey];
+
+    const activeArr = Array.from(selectedHouses).sort((a, b) => a - b);
+    const posMatches = activeArr.filter(h => rule.pos.includes(h));
+    const negMatches = activeArr.filter(h => rule.neg.includes(h));
+
+    let verdictHTML = "";
+    if (activeArr.length === 0) {
+      verdictHTML = `<span class="status-mixed">ဘာဝများ ရွေးချယ်ပေးပါ</span>`;
+    } else if (posMatches.length > 0 && negMatches.length === 0) {
+      verdictHTML = `<span class="status-pass">အကျိုးပေးမည် (Strong Promise)</span><br>အကျိုးပြုဘာဝ (${posMatches.join(", ")}) အားကောင်းသည်။`;
+    } else if (posMatches.length === 0 && negMatches.length > 0) {
+      verdictHTML = `<span class="status-fail">ပျက်ပြယ်မည် (Negation)</span><br>ဖျက်ဆီးဘာဝ (${negMatches.join(", ")}) က ပယ်ဖျက်ထားသည်။`;
+    } else if (posMatches.length > 0 && negMatches.length > 0) {
+      verdictHTML = `<span class="status-mixed">ဒွိဟ / အတားအဆီးရှိမည် (Mixed)</span><br>အကျိုးပြု (${posMatches.join(", ")}) နှင့် ဖျက်ဆီး (${negMatches.join(", ")}) ရောထွေးနေသည်။`;
+    } else {
+      verdictHTML = `<span class="status-mixed">ကြားနေအခြေအနေ (Neutral)</span><br>အဓိကဘာဝများနှင့် တိုက်ရိုက်မချိတ်ဆက်ပါ။`;
+    }
+
+    const tbody = document.getElementById("evalTableBody");
+    tbody.innerHTML = `
+      <tr>
+        <td><strong>${rule.title}</strong><br><small style="color:#52606d;">${targetName}</small></td>
+        <td>${rule.pos.join("၊ ")} တန့်</td>
+        <td>${rule.neg.join("၊ ")} တန့်</td>
+        <td><strong>${activeArr.length > 0 ? activeArr.join("၊ ") + " တန့်" : "မရွေးရသေး"}</strong></td>
+        <td>${verdictHTML}</td>
+      </tr>
+    `;
+  }
+
+  window.onload = initApp;
+</script>
+</body>
+</html>
